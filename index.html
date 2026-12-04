@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LapCompare — Precision Laptop Comparison Arena</title>
+  <meta
+    name="description"
+    content="Compare flagship laptops head-to-head with dynamic silicon brand color theming (NVIDIA, AMD, Intel, Apple, Snapdragon) and instant feature breakdowns."
+  />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic Dual-Aura Ambient Stage (colors morph in JS to match Contender 1 & 2) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb--left"></div>
+    <div class="ambient-orb ambient-orb--right"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#top" class="brand-logo" aria-label="LapCompare Home">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="24" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+            <path d="M2 24H30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M16 9V18" stroke="url(#logoSplit)" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logoSplit" x1="16" y1="9" x2="16" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#76B900" />
+                <stop offset="0.5" stop-color="#0071C5" />
+                <stop offset="1" stop-color="#ED1C24" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-logo__text">
+          Lap<strong>Compare</strong>
+        </span>
+        <span class="brand-logo__badge">PRO ARENA</span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Page sections">
+        <a href="#arena" class="nav-link">Compare</a>
+        <a href="#tableSection" class="nav-link">Spec Matrix</a>
+        <a href="#catalog" class="nav-link">Lineup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container main-shell">
+    <!-- Hero Header -->
+    <section class="hero reveal-on-load">
+      <div class="hero__eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Dynamic Silicon &amp; GPU Brand Engine</span>
+      </div>
+      <h1 class="hero__title">
+        Head-to-Head Laptop
+        <span class="hero__title-accent">Comparison Matrix</span>
+      </h1>
+      <p class="hero__subtitle">
+        Select any two machines to benchmark CPU, GPU, memory, display, battery, and value.
+        The interface morphs dynamically to match authentic hardware brand colors.
+      </p>
+
+      <!-- Brand Color DNA Legend -->
+      <div class="brand-dna" role="list" aria-label="Supported hardware brand color themes">
+        <div class="dna-pill dna-pill--nvidia" role="listitem">
+          <span class="dna-pill__dot" aria-hidden="true"></span>
+          <span>NVIDIA GeForce</span>
+        </div>
+        <div class="dna-pill dna-pill--amd" role="listitem">
+          <span class="dna-pill__dot" aria-hidden="true"></span>
+          <span>AMD Ryzen / Radeon</span>
+        </div>
+        <div class="dna-pill dna-pill--intel" role="listitem">
+          <span class="dna-pill__dot" aria-hidden="true"></span>
+          <span>Intel Core / Arc</span>
+        </div>
+        <div class="dna-pill dna-pill--apple" role="listitem">
+          <span class="dna-pill__dot" aria-hidden="true"></span>
+          <span>Apple Silicon</span>
+        </div>
+        <div class="dna-pill dna-pill--qualcomm" role="listitem">
+          <span class="dna-pill__dot" aria-hidden="true"></span>
+          <span>Snapdragon X</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Selection Form & Arena -->
+    <section id="arena" class="arena-card glass-panel reveal-on-load" aria-labelledby="arenaHeading">
+      <div class="arena-card__header">
+        <div>
+          <h2 id="arenaHeading" class="section-heading">Select Two Laptops to Compare</h2>
+          <p class="section-sub">Choose from the dropdown menus or pick a curated flagship matchup below.</p>
+        </div>
+
+        <!-- Quick Matchup Presets -->
+        <div id="presetContainer" class="preset-bar" role="group" aria-label="Quick matchup presets">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Required Form with Two Dropdown Menus -->
+      <form id="compareForm" class="compare-form" novalidate>
+        <div class="selector-grid">
+          <!-- Left Laptop Selector & Preview -->
+          <div class="contender-column contender-column--left">
+            <div class="select-field" id="selectFieldLeft">
+              <div class="select-field__top">
+                <label for="laptopOneSelect" class="select-label">
+                  <span class="slot-tag slot-tag--left">01</span>
+                  Laptop Model A
+                </label>
+                <span id="leftBrandTag" class="brand-tag">Ready</span>
+              </div>
+              <div class="select-wrapper">
+                <select id="laptopOneSelect" name="laptopOne" class="laptop-select" required aria-describedby="formFeedback">
+                  <option value="">-- Choose Laptop 1 --</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Dynamic Left Preview Card -->
+            <article id="previewLeft" class="preview-card preview-card--left" aria-live="polite">
+              <div class="preview-card__empty">Select Laptop 1 to preview specs</div>
+            </article>
+          </div>
+
+          <!-- Center Action Deck (VS / Swap / Submit / Reset) -->
+          <div class="vs-column">
+            <div class="vs-emblem" aria-hidden="true">
+              <span>VS</span>
+            </div>
+
+            <button
+              type="button"
+              id="swapBtn"
+              class="btn-swap"
+              title="Swap Laptop A and Laptop B"
+              aria-label="Swap Laptop A and Laptop B"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 16L3 12L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M17 8L21 12L17 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M21 12H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Swap</span>
+            </button>
+
+            <button type="submit" id="compareBtn" class="btn-compare">
+              <span class="btn-compare__shine" aria-hidden="true"></span>
+              <span class="btn-compare__label">Compare Laptops</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <button type="button" id="resetBtn" class="btn-reset">
+              Reset Selection
+            </button>
+          </div>
+
+          <!-- Right Laptop Selector & Preview -->
+          <div class="contender-column contender-column--right">
+            <div class="select-field" id="selectFieldRight">
+              <div class="select-field__top">
+                <label for="laptopTwoSelect" class="select-label">
+                  <span class="slot-tag slot-tag--right">02</span>
+                  Laptop Model B
+                </label>
+                <span id="rightBrandTag" class="brand-tag">Ready</span>
+              </div>
+              <div class="select-wrapper">
+                <select id="laptopTwoSelect" name="laptopTwo" class="laptop-select" required aria-describedby="formFeedback">
+                  <option value="">-- Choose Laptop 2 --</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Dynamic Right Preview Card -->
+            <article id="previewRight" class="preview-card preview-card--right" aria-live="polite">
+              <div class="preview-card__empty">Select Laptop 2 to preview specs</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Friendly Validation / Status Banner -->
+        <div id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Results Region (Scoreboard Verdict + Dynamic DOM Table) -->
+    <div id="resultsRegion" class="results-region">
+      <!-- Empty state displayed when reset or incomplete -->
+      <section id="emptyState" class="empty-state glass-panel hidden" aria-live="polite">
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="10" width="36" height="22" rx="4" stroke="currentColor" stroke-width="2.2" />
+            <path d="M3 36H45" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M24 14V28" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" />
+          </svg>
+        </div>
+        <h3>Pick Two Different Laptops Above</h3>
+        <p>
+          Choose Laptop Model A and Laptop Model B from the dropdowns, then hit
+          <strong>Compare Laptops</strong> to build the dynamic spec matrix.
+        </p>
+      </section>
+
+      <!-- Overall Verdict & Category Winners -->
+      <section id="verdictSection" class="verdict-card glass-panel" aria-labelledby="verdictTitle">
+        <!-- Populated dynamically via JS -->
+      </section>
+
+      <!-- Dynamic DOM Comparison Table Section -->
+      <section id="tableSection" class="table-card glass-panel" aria-labelledby="tableHeading">
+        <div class="table-card__toolbar">
+          <div>
+            <h2 id="tableHeading" class="section-heading">Dynamic Feature Comparison Table</h2>
+            <p class="section-sub">Generated live via JavaScript arrays, conditional rules, and DOM nodes.</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <div id="filterPills" class="filter-pills" role="tablist" aria-label="Filter specification category">
+              <button type="button" class="filter-pill is-active" data-category="all" role="tab" aria-selected="true">All Specs</button>
+              <button type="button" class="filter-pill" data-category="performance" role="tab" aria-selected="false">Performance</button>
+              <button type="button" class="filter-pill" data-category="display" role="tab" aria-selected="false">Display &amp; Build</button>
+              <button type="button" class="filter-pill" data-category="value" role="tab" aria-selected="false">Battery &amp; Value</button>
+            </div>
+
+            <label class="toggle-diff" for="diffOnlyToggle">
+              <input type="checkbox" id="diffOnlyToggle" />
+              <span class="toggle-diff__track" aria-hidden="true">
+                <span class="toggle-diff__thumb"></span>
+              </span>
+              <span class="toggle-diff__label">Differences only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Scanner beam sweeps across table on fresh comparison -->
+        <div class="table-stage" id="tableStage">
+          <div class="scan-beam" id="scanBeam" aria-hidden="true"></div>
+          <div id="tableMount" class="table-scroll" aria-live="polite">
+            <!-- Table element is created dynamically in app.js using document.createElement() -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Interactive Quick-Pick Lineup Explorer -->
+    <section id="catalog" class="catalog-section" aria-labelledby="catalogHeading">
+      <div class="catalog-header">
+        <div>
+          <h2 id="catalogHeading" class="section-heading">Explore the Hardware Lineup</h2>
+          <p class="section-sub">Click any machine to assign it directly into Slot A or Slot B.</p>
+        </div>
+
+        <div id="brandFilterPills" class="filter-pills" role="group" aria-label="Filter catalog by hardware brand">
+          <button type="button" class="filter-pill is-active" data-brand="ALL">All Brands</button>
+          <button type="button" class="filter-pill" data-brand="NVIDIA">NVIDIA</button>
+          <button type="button" class="filter-pill" data-brand="AMD">AMD</button>
+          <button type="button" class="filter-pill" data-brand="Intel">Intel</button>
+          <button type="button" class="filter-pill" data-brand="Apple">Apple</button>
+          <button type="button" class="filter-pill" data-brand="Qualcomm">Snapdragon</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid">
+        <!-- Populated dynamically from the laptops array -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>
+        <strong>LapCompare</strong> — Interactive Laptop Comparison Engine powered by Vanilla JavaScript Arrays, Conditionals &amp; Dynamic DOM.
+      </p>
+      <p class="site-footer__note">
+        Specs &amp; benchmark scores are standardized reference figures for side-by-side comparison.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
